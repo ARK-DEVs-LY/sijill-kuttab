@@ -1,19 +1,27 @@
 {
-  "expo": {
-    "name": "تجربة الكُتّاب",
-    "slug": "trial",
-    "scheme": "trial",
-    "version": "1.0.0",
-    "userInterfaceStyle": "automatic",
-    "android": {
-      "package": "dev.example.kuttabtrial"
-    },
-    "ios": {
-      "bundleIdentifier": "dev.example.trial"
-    },
-    "plugins": [
-      "expo-svelte",
-      "expo-sqlite"
-    ]
-  }
+	"expo": {
+		"name": "تجربة الكُتّاب",
+		"slug": "trial",
+		"scheme": "trial",
+		"version": "1.0.0",
+		"userInterfaceStyle": "automatic",
+		"android": {
+			"package": "dev.example.kuttabtrial",
+			"allowBackup": false,
+			"blockedPermissions": [
+				"android.permission.INTERNET",
+				"android.permission.READ_EXTERNAL_STORAGE",
+				"android.permission.WRITE_EXTERNAL_STORAGE",
+				"android.permission.SYSTEM_ALERT_WINDOW"
+			]
+		},
+		"ios": {
+			"bundleIdentifier": "dev.example.trial"
+		},
+		"plugins": [
+			"expo-svelte",
+			"expo-sqlite",
+			"./plugins/debug-internet.cjs"
+		]
+	}
 }
