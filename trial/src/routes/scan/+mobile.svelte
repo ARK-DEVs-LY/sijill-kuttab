@@ -13,7 +13,11 @@
 
 	const width = $derived((windowSize.width - 24) * zoom);
 
-	const explain = (error: unknown) => strings.scannerError[(error as { code?: string }).code ?? ''] ?? strings.scannerFailed;
+	// The code and the original text are for the trial report only.
+	function explain(error: unknown) {
+		const { code = '', message: detail = '' } = error as { code?: string; message?: string };
+		return `${strings.scannerError[code] ?? strings.scannerFailed}\n${ltr(`${code} ${detail}`)}`;
+	}
 
 	onMount(async () => {
 		try {

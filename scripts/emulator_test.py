@@ -86,8 +86,19 @@ def launch():
 
 
 def rotate(portrait):
-    shell(f"settings put system user_rotation {1 if portrait else 0}")
-    time.sleep(3)
+    """Rotates the tablet, which is wide in its natural position, and fails when the screen did not follow."""
+    shell(f"cmd window user-rotation lock {1 if portrait else 0}")
+    for _ in range(10):
+        time.sleep(1)
+        width, height = screen_size()
+        if (height > width) == portrait:
+            time.sleep(1)
+            return
+    raise RuntimeError(f"The screen did not rotate: {width}x{height}")
+
+
+def screen_size():
+    return tuple(map(int, re.findall(r"cur=(\d+)x(\d+)", shell("dumpsys window displays"))[0]))
 
 
 def main():
@@ -101,7 +112,7 @@ def main():
     rotate(False)
     launch()
     shot("list-landscape")
-    width = max(box[2] for _, box in nodes())
+    width = screen_size()[0]
     _, name = find("أحمد")
     check("The list runs right to left on an English device", name[2] > width * 0.8, f"name ends at {name[2]} of {width}")
     for _ in range(6):
@@ -109,6 +120,7 @@ def main():
     time.sleep(1)
     shot("list-scrolled")
     rotate(True)
+    find("الرقم")
     shot("list-portrait")
 
     tap("العدّادات")
@@ -117,9 +129,10 @@ def main():
         side = "portrait" if portrait else "landscape"
         find("على الشاشة")
         shot(f"counters-{side}")
-        size = re.findall(r"cur=(\d+)x(\d+)", shell("dumpsys window displays"))[0]
-        screen_width, screen_height = map(int, size)
+        screen_width, screen_height = screen_size()
         seen = nodes()
+        back = next((box for text, box in seen if text == "Navigate up"), None)
+        check(f"The header runs right to left, {side}", back is not None and back[0] > screen_width * 0.8, str(back))
         for label in [*MISTAKES, "تراجع"]:
             box = next((box for text, box in seen if text.startswith(label)), None)
             inside = box is not None and box[0] >= 0 and box[1] >= 0 and box[2] <= screen_width and box[3] <= screen_height
