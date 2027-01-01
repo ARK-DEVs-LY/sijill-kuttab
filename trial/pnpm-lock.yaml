@@ -200,6 +200,9 @@ importers:
       expo:
         specifier: 59.0.1
         version: 59.0.1(@babel/core@7.29.21(supports-color@8.1.1))(react-native@0.89.0(@babel/core@7.29.21(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
+      expo-modules-core:
+        specifier: 59.0.1
+        version: 59.0.1(react-native@0.89.0(@babel/core@7.29.21(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
       expo-sqlite:
         specifier: 59.0.3
         version: 59.0.3(expo@59.0.1(@babel/core@7.29.21(supports-color@8.1.1))(react-native@0.89.0(@babel/core@7.29.21(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3))(react-native@0.89.0(@babel/core@7.29.21(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
