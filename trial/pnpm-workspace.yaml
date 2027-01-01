@@ -1,0 +1,17 @@
+engineStrict: true
+allowBuilds:
+  esbuild: true
+
+overrides:
+  expo-asset: 59.0.0
+  expo-constants: 59.0.0
+  expo-file-system: 59.0.0
+  expo-font: 59.0.0
+  expo-keep-awake: 59.0.0
+  expo-modules-core: 59.0.1
+  expo-modules-jsi: 59.0.1
+  expo-image: 59.0.1
+  expo-video: 59.0.0
+  "@react-native/metro-config": 0.89.0
+
+virtualStoreDirMaxLength: 60

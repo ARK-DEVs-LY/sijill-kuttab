@@ -1,0 +1,50 @@
+{
+	"name": "trial",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"native": "expo-svelte dev",
+		"android": "expo-svelte android",
+		"ios": "expo-svelte ios",
+		"check-setup": "expo-svelte doctor"
+	},
+	"dependencies": {
+		"expo": "59.0.1",
+		"expo-sqlite": "59.0.3",
+		"expo-svelte": "0.4.0-rc.36",
+		"react-native": "0.89.0"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-auto": "10.0.0",
+		"@sveltejs/kit": "3.5.2",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"svelte": "5.61.0",
+		"svelte-check": "4.8.2",
+		"typescript": "6.0.3",
+		"vite": "8.4.6"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.31.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^24.3.0",
+			"onFail": "error"
+		}
+	},
+	"main": ".expo-svelte/entry.ts"
+}

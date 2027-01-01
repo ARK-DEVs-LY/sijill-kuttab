@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "تجربة الكُتّاب",
+    "slug": "trial",
+    "scheme": "trial",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "dev.example.kuttabtrial"
+    },
+    "ios": {
+      "bundleIdentifier": "dev.example.trial"
+    },
+    "plugins": [
+      "expo-svelte",
+      "expo-sqlite"
+    ]
+  }
+}
