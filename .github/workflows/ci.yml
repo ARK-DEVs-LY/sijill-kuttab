@@ -85,6 +85,7 @@ jobs:
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with: { distribution: temurin, java-version: 17 }
       - run: npm install --global pnpm@12.31.0
+        working-directory: .
       - if: matrix.app == 'baseline'
         working-directory: .
         run: |
